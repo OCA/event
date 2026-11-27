@@ -13,7 +13,7 @@
                 <section class="s_company_team pb48">
                     <div class="container">
                         <div class="row s_nb_column_fixed">
-                            <t t-foreach="event.contact_ids" t-as="contact">
+                            <t t-foreach="event.sudo().contact_ids" t-as="contact">
                                 <div class="col-lg-6 pt24 pb24">
                                     <div class="row s_col_no_resize s_col_no_bgcolor">
                                         <!-- Hidden on mobile view -->
@@ -23,7 +23,7 @@
                                         >
                                             <div
                                                 t-field="contact.avatar_128"
-                                                t-options='{"widget": "image", "preview_image": "avatar_128", "class": "o_image_128_max o_width_128 img-fluid rounded-circle mx-auto", "style": "object-fit: cover"}'
+                                                t-options='{"widget": "image", "preview_image": "avatar_128", "class": "o_image_128_max o_width_128 img-fluid rounded-circle mx-auto", "style": "object-fit: cover", "qweb_img_raw_data": True}'
                                                 t-att-alt="contact.display_name"
                                             />
                                         </div>
