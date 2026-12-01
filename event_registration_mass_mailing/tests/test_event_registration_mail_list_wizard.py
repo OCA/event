@@ -54,3 +54,53 @@ class TestEventRegistrationMailListWizard(BaseCommon):
             active_ids=[self.registration_01.id, self.registration_02.id]
         ).add_to_mail_list()
         self.assertEqual(len(self.mail_list.contact_ids), 2)
+
+    def _add_to_list(self, registrations, mail_list=None):
+        mail_list = mail_list or self.mail_list
+        wizard = self.env["event.registration.mail.list.wizard"].create(
+            {"mail_list": mail_list.id}
+        )
+        wizard.with_context(active_ids=registrations.ids).add_to_mail_list()
+        return mail_list
+
+    def test_duplicate_email_in_selection_creates_one_contact(self):
+        mail_list = self.env["mailing.list"].create({"name": "Duplicates"})
+        duplicate = self.env["event.registration"].create(
+            {
+                "name": "Test Registration 03",
+                "email": self.registration_02.email,
+                "event_id": self.event.id,
+            }
+        )
+        self._add_to_list(self.registration_02 | duplicate, mail_list=mail_list)
+        self.assertEqual(
+            mail_list.contact_ids.mapped("email"), [self.registration_02.email]
+        )
+
+    def test_email_comparison_is_case_insensitive(self):
+        mail_list = self.env["mailing.list"].create({"name": "Case"})
+        mixed = self.env["event.registration"].create(
+            {
+                "name": "Test Registration 04",
+                "email": "Email02@Test.com",
+                "event_id": self.event.id,
+            }
+        )
+        self._add_to_list(self.registration_02, mail_list=mail_list)
+        self._add_to_list(mixed, mail_list=mail_list)
+        self.assertEqual(len(mail_list.contact_ids), 1)
+
+    def test_attendee_without_email_is_not_added(self):
+        mail_list = self.env["mailing.list"].create({"name": "No email"})
+        no_email = self.env["event.registration"].create(
+            {"name": "Test Registration 05", "email": False, "event_id": self.event.id}
+        )
+        self._add_to_list(no_email, mail_list=mail_list)
+        self.assertFalse(mail_list.contact_ids)
+
+    def test_mail_list_is_required(self):
+        self.assertTrue(
+            self.env["event.registration.mail.list.wizard"]
+            ._fields["mail_list"]
+            .required
+        )
