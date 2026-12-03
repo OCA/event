@@ -23,6 +23,7 @@ Available addons
 addon | version | maintainers | summary
 --- | --- | --- | ---
 [event_contact](event_contact/) | 20.0.1.0.1 | <a href='https://github.com/rafaelbn'><img src='https://github.com/rafaelbn.png' width='32' height='32' style='border-radius:50%;' alt='rafaelbn'/></a> <a href='https://github.com/edlopen'><img src='https://github.com/edlopen.png' width='32' height='32' style='border-radius:50%;' alt='edlopen'/></a> | Add contacts to event and event type
+[event_registration_mass_mailing](event_registration_mass_mailing/) | 20.0.1.0.1 | <a href='https://github.com/rafaelbn'><img src='https://github.com/rafaelbn.png' width='32' height='32' style='border-radius:50%;' alt='rafaelbn'/></a> <a href='https://github.com/edlopen'><img src='https://github.com/edlopen.png' width='32' height='32' style='border-radius:50%;' alt='edlopen'/></a> | Put event registrations emails into mailing lists
 [event_sale_free_no_invoiceable](event_sale_free_no_invoiceable/) | 20.0.1.0.0 |  | Free tickets no invoiceable
 [partner_event](partner_event/) | 20.0.1.0.0 |  | Link partner to events
 [website_event_questions_by_ticket](website_event_questions_by_ticket/) | 20.0.1.0.0 |  | Events Questions conditional to the chosen ticket

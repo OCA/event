@@ -1,8 +1,9 @@
 [project]
 name = "odoo-addons-oca-event"
-version = "20.0.20261203.0"
+version = "20.0.20261203.1"
 dependencies = [
     "odoo-addon-event_contact==20.0.*",
+    "odoo-addon-event_registration_mass_mailing==20.0.*",
     "odoo-addon-event_sale_free_no_invoiceable==20.0.*",
     "odoo-addon-partner_event==20.0.*",
     "odoo-addon-website_event_questions_by_ticket==20.0.*",
