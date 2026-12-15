@@ -6,117 +6,140 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"Last-Translator: Automatically generated\n"
+"Last-Translator: Pablo Castelo <pablocv@gmx.es>\n"
 "Language-Team: none\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
 "Language: gl\n"
+"PO-Revision-Date: 2026-12-15 19:47+0000\n"
+"X-Generator: Weblate 2026.11.2\n"
 
 #. module: event_registration_cancel_reason
 #: model_terms:ir.ui.view,arch_db:event_registration_cancel_reason.event_registration_cancel_log_reason_view
+#, fuzzy
 msgid "Cancel registration"
-msgstr ""
+msgstr "Cancelar o rexistro"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration__cancel_reason_id
+#, fuzzy
 msgid "Cancellation Reason"
-msgstr ""
+msgstr "Motivo de cancelación"
 
 #. module: event_registration_cancel_reason
 #: model_terms:ir.ui.view,arch_db:event_registration_cancel_reason.view_registration_search
+#, fuzzy
 msgid "Cancellation reason"
-msgstr ""
+msgstr "Motivo de cancelación"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_log_reason__create_uid
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_reason__create_uid
+#, fuzzy
 msgid "Created by"
-msgstr ""
+msgstr "Creado por"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_log_reason__create_date
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_reason__create_date
+#, fuzzy
 msgid "Created on"
-msgstr ""
+msgstr "Creado o"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_log_reason__display_name
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_reason__display_name
+#, fuzzy
 msgid "Display Name"
-msgstr ""
+msgstr "Nome para mostrar"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model,name:event_registration_cancel_reason.model_event_registration
+#, fuzzy
 msgid "Event Registration"
-msgstr ""
+msgstr "Inscrición ao evento"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model,name:event_registration_cancel_reason.model_event_registration_cancel_log_reason
+#, fuzzy
 msgid "Event Registration Cancel Log Reason"
-msgstr ""
+msgstr "Motivo do rexistro de cancelación de inscricións do evento"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model,name:event_registration_cancel_reason.model_event_registration_cancel_reason
+#, fuzzy
 msgid "Event Registration Cancel Reason"
-msgstr ""
+msgstr "Motivos de cancelación da inscrición no evento"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_log_reason__event_type_id
+#, fuzzy
 msgid "Event type"
-msgstr ""
+msgstr "Tipo de evento"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_reason__event_type_ids
+#, fuzzy
 msgid "Event types"
-msgstr ""
+msgstr "Tipos de evento"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_log_reason__id
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_reason__id
+#, fuzzy
 msgid "ID"
-msgstr ""
+msgstr "ID"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_log_reason__write_uid
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_reason__write_uid
+#, fuzzy
 msgid "Last Updated by"
-msgstr ""
+msgstr "Última actualización por"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_log_reason__write_date
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_reason__write_date
+#, fuzzy
 msgid "Last Updated on"
-msgstr ""
+msgstr "Última actualización o"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_log_reason__reason_id
 #: model:ir.model.fields,field_description:event_registration_cancel_reason.field_event_registration_cancel_reason__name
+#, fuzzy
 msgid "Reason"
-msgstr ""
+msgstr "Motivo"
 
 #. module: event_registration_cancel_reason
 #: model:ir.actions.act_window,name:event_registration_cancel_reason.event_registration_cancel_reason_action
 #: model:ir.ui.menu,name:event_registration_cancel_reason.menu_event_registration_cancel_reason
+#, fuzzy
 msgid "Registration cancellation reasons"
-msgstr ""
+msgstr "Motivos de cancelación de inscricións"
 
 #. module: event_registration_cancel_reason
 #: model:ir.model.fields,help:event_registration_cancel_reason.field_event_registration_cancel_reason__event_type_ids
+#, fuzzy
 msgid ""
 "Select the event types where you want to use this cancellation reason. Leave"
 " it empty for using in all."
 msgstr ""
+"Seleccione os tipos de evento nos que quere usar este motivo de cancelación. "
+"Déixeo baleiro para usalo en todos."
 
 #. module: event_registration_cancel_reason
 #: model_terms:ir.ui.view,arch_db:event_registration_cancel_reason.event_registration_cancel_log_reason_view
+#, fuzzy
 msgid "Select the reason for cancelling the registration:"
-msgstr ""
+msgstr "Seleccione o motivo para cancelar a inscrición:"
 
 #. module: event_registration_cancel_reason
 #. odoo-python
 #: code:addons/event_registration_cancel_reason/wizard/event_registration_cancel_log_reason.py:0
+#, fuzzy
 msgid ""
 "You cannot cancel registrations from events of different types at once."
-msgstr ""
+msgstr "Non pode cancelar inscricións de eventos de distintos tipos á vez."
