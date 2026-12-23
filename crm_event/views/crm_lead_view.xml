@@ -27,14 +27,18 @@
         <field name="model">crm.lead</field>
         <field name="inherit_id" ref="crm.crm_case_kanban_view_leads" />
         <field name="arch" type="xml">
-            <xpath expr="//footer/div[hasclass('mt-auto')]" position="before">
+            <xpath expr="//footer/div[1]" position="before">
                 <t
                     t-if="record.event_type_id.raw_value"
                     groups="event.group_event_user"
                 >
                     <div class="o_kanban_record_body text-info">
                         <field name="seats_wanted" class="oe_inline" nolabel="1" />
-                        <i class="fa fa-ticket mx-1" title="Ticket" />
+                        <i
+                            class="oi mx-1"
+                            data-icon="confirmation_number"
+                            title="Ticket"
+                        />
                         <field name="event_type_id" class="oe_inline" nolabel="1" />
                     </div>
                 </t>
@@ -46,14 +50,30 @@
         <field name="model">crm.lead</field>
         <field name="inherit_id" ref="crm.quick_create_opportunity_form" />
         <field name="arch" type="xml">
-            <field name="priority" position="before">
-                <field name="event_type_id" groups="event.group_event_user" />
-                <field
-                    name="seats_wanted"
+            <xpath expr="//div[field[@name='priority']]" position="after">
+                <div
+                    class="d-flex align-items-center"
+                    colspan="2"
+                    groups="event.group_event_user"
+                >
+                    <i class="oi" data-icon="confirmation_number" title="Event Type" />
+                    <field
+                        name="event_type_id"
+                        class="o_field_highlight"
+                        nolabel="1"
+                        placeholder="Event Type"
+                    />
+                </div>
+                <div
+                    class="d-flex align-items-center"
+                    colspan="2"
                     invisible="not event_type_id"
                     groups="event.group_event_user"
-                />
-            </field>
+                >
+                    <i class="oi" data-icon="group" title="Seats Wanted" />
+                    <field name="seats_wanted" class="o_field_highlight" nolabel="1" />
+                </div>
+            </xpath>
         </field>
     </record>
     <record id="crm_case_tree_view_oppor" model="ir.ui.view">

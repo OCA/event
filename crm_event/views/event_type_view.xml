@@ -21,7 +21,7 @@
                         class="oe_stat_button"
                         type="object"
                         name="action_open_events"
-                        icon="fa-ticket"
+                        icon="confirmation_number"
                     >
                         <field
                             name="seats_available_total"
@@ -33,7 +33,8 @@
                         class="oe_stat_button"
                         type="object"
                         name="action_open_opportunities"
-                        icon="fa-star"
+                        icon="star"
+                        icon_class="oi-filled"
                     >
                         <field name="seats_wanted_total" widget="statinfo" />
                     </button>

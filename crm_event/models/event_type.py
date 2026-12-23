@@ -67,12 +67,12 @@ class EventType(models.Model):
             )
             event_counts[event_type_id] = event_counts.get(event_type_id, 0) + 1
         results = []
-        for event_type_id in event_seats:
+        for event_type_id, seats_available in event_seats.items():
             event_type = self.env["event.type"].browse(event_type_id)
             results.append(
                 {
                     "event_type_id": (event_type_id, event_type.name),
-                    "seats_available": event_seats[event_type_id],
+                    "seats_available": seats_available,
                     "event_type_id_count": event_counts.get(event_type_id, 0),
                 }
             )

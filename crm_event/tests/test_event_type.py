@@ -1,12 +1,16 @@
 # Copyright 2021 Tecnativa - Jairo Llopis
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
 
-from datetime import datetime, timedelta
+from datetime import timedelta
+
+from odoo import fields
 
 from odoo.addons.base.tests.common import BaseCommon
 
 
 class CrmEventCase(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -18,32 +22,32 @@ class CrmEventCase(BaseCommon):
             [
                 {
                     "event_type_id": cls.type_a.id,
-                    "date_begin": datetime.now() - timedelta(days=1),
-                    "date_end": datetime.now() - timedelta(minutes=1),
+                    "date_begin": fields.Datetime.now() - timedelta(days=1),
+                    "date_end": fields.Datetime.now() - timedelta(minutes=1),
                     "name": "Today's past event",
                     "seats_limited": True,
                     "seats_max": 1,
                 },
                 {
                     "event_type_id": cls.type_a.id,
-                    "date_begin": datetime.now() - timedelta(days=2),
-                    "date_end": datetime.now() - timedelta(days=1),
+                    "date_begin": fields.Datetime.now() - timedelta(days=2),
+                    "date_end": fields.Datetime.now() - timedelta(days=1),
                     "name": "Yesterday's past event",
                     "seats_limited": True,
                     "seats_max": 10,
                 },
                 {
                     "event_type_id": cls.type_a.id,
-                    "date_begin": datetime.now() - timedelta(days=1),
-                    "date_end": datetime.now() + timedelta(days=1),
+                    "date_begin": fields.Datetime.now() - timedelta(days=1),
+                    "date_end": fields.Datetime.now() + timedelta(days=1),
                     "name": "Present event",
                     "seats_limited": True,
                     "seats_max": 100,
                 },
                 {
                     "event_type_id": cls.type_a.id,
-                    "date_begin": datetime.now() + timedelta(days=1),
-                    "date_end": datetime.now() + timedelta(days=2),
+                    "date_begin": fields.Datetime.now() + timedelta(days=1),
+                    "date_end": fields.Datetime.now() + timedelta(days=2),
                     "name": "Future event",
                     "seats_limited": True,
                     "seats_max": 1000,
