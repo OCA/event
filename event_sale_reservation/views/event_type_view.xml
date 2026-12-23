@@ -21,7 +21,7 @@
                         class="oe_stat_button"
                         type="object"
                         name="action_open_sale_orders"
-                        icon="fa-usd"
+                        icon="attach_money"
                     >
                         <field name="seats_reservation_total" widget="statinfo" />
                     </button>

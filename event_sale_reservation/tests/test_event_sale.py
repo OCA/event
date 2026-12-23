@@ -1,9 +1,9 @@
 # Copyright 2021 Tecnativa - Jairo Llopis
 # Copyright 2023 Tecnativa - Víctor Martínez
 # License AGPL-3.0 or later (https://www.gnu.org/licenses/agpl).
-from datetime import datetime, timedelta
+from datetime import timedelta
 
-from odoo import Command
+from odoo import Command, fields
 from odoo.tests import Form
 
 from odoo.addons.base.tests.common import BaseCommon
@@ -12,6 +12,8 @@ from ..exceptions import ReservationWithoutEventTypeError
 
 
 class EventSaleCase(BaseCommon):
+    _test_user_groups = None
+
     @classmethod
     def setUpClass(cls):
         super().setUpClass()
@@ -45,8 +47,8 @@ class EventSaleCase(BaseCommon):
         cls.events = cls.env["event.event"].create(
             [
                 {
-                    "date_begin": datetime.now(),
-                    "date_end": datetime.now() + timedelta(days=1),
+                    "date_begin": fields.Datetime.now(),
+                    "date_end": fields.Datetime.now() + timedelta(days=1),
                     "event_ticket_ids": [
                         Command.create(
                             {

@@ -13,12 +13,10 @@ class SaleReport(models.Model):
         string="Event reservation type",
     )
 
-    def _select_additional_fields(self):
-        res = super()._select_additional_fields()
-        res["event_reservation_type_id"] = "t.event_reservation_type_id"
-        return res
+    def _select_dict(self, table):
+        return super()._select_dict(table) | {
+            "event_reservation_type_id": table.event_reservation_type_id,
+        }
 
-    def _group_by_sale(self):
-        res = super()._group_by_sale()
-        res += """, t.event_reservation_type_id"""
-        return res
+    def _groupby_list(self, table):
+        return super()._groupby_list(table) + [table.event_reservation_type_id]
