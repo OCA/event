@@ -44,6 +44,15 @@ class TestEventRegistrationCancelReason(common.TransactionCase):
         self.registration1.action_set_draft()
         self.assertFalse(self.registration1.cancel_reason_id)
 
+    def test_cancel_last_sub_registration(self):
+        """Undoing the last scan cancels it without asking for a reason."""
+        sub_registration = self.registration1.copy(
+            {"main_registration_id": self.registration1.id, "state": "done"}
+        )
+        self.registration1.action_cancel_last_sub_registration()
+        self.assertEqual(sub_registration.state, "cancel")
+        self.assertFalse(sub_registration.cancel_reason_id)
+
     def test_cancel_multi_event_type(self):
         """Registration cancel from different event types are aborted."""
         self.event2.event_type_id = self.env["event.type"].create({"name": "Sport"})

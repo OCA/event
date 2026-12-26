@@ -29,6 +29,12 @@ class EventRegistration(models.Model):
             "target": "new",
         }
 
+    def action_cancel_last_sub_registration(self):
+        """Undoing a scan is not a real cancellation, so no reason is asked."""
+        return super(
+            EventRegistration, self.with_context(bypass_reason=True)
+        ).action_cancel_last_sub_registration()
+
     def action_set_draft(self):
         result = super().action_set_draft()
         self.write({"cancel_reason_id": False})
